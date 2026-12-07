@@ -71,6 +71,25 @@ export default function ExternalEmbed({ kind, widgetKey }: { kind: Kind; widgetK
       s.async = true;
       s.src = "https://content.winlocal.de/widgetv2.js";
       el.appendChild(s);
+      // Das Widget zeichnet sich in einen Shadow-Root: Schrift und eckige Kanten an die Website angleichen
+      let tries = 0;
+      const t = window.setInterval(() => {
+        const sr = d.shadowRoot;
+        tries++;
+        if (sr && sr.querySelector(".wl-card, .wl-content-list, .wl-empty")) {
+          if (!sr.querySelector("style[data-b4u]")) {
+            const st = document.createElement("style");
+            st.dataset.b4u = "1";
+            st.textContent =
+              ":host{font-family:inherit!important}.wl-card{border-radius:0!important;padding:8px 24px!important;border-color:#dfe4ea!important}" +
+              ".wl-content-item{padding:20px 0!important;gap:20px!important}.wl-content-item img{border-radius:0!important}" +
+              ".wl-content-title{font-size:17px;font-weight:600!important}.wl-content-teaser{font-size:15px!important;line-height:1.55!important}" +
+              "@media (max-width:520px){.wl-card{padding:4px 16px!important}.wl-content-item{flex-direction:column;gap:12px!important}.wl-content-item img{width:100%!important;height:auto!important;aspect-ratio:16/9}}";
+            sr.appendChild(st);
+          }
+          window.clearInterval(t);
+        } else if (tries > 40) window.clearInterval(t);
+      }, 250);
     } else {
       const s = document.createElement("script");
       s.id = "is24BaufinanzierungWidget";
