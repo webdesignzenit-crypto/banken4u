@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import PageIntro from "@/components/PageIntro";
+import { Split } from "@/components/Split";
+import ExternalEmbed from "@/components/ExternalEmbed";
 import { IconArrow } from "@/components/Icons";
 import { articles } from "@/content/ratgeber";
 import { site } from "@/content/site";
@@ -58,6 +60,21 @@ export default function Page() {
             </div>
           </div>
         </section>
+        {t.widgetKey ? (
+          <section className="sec" style={{ paddingTop: 0 }} aria-labelledby="artikel-titel">
+            <div className="wrap">
+              <div className="sec-head">
+                <Split id="artikel-titel" className="t-h2" text={t.widgetTitle || "Aktuelle Artikel."} />
+                {t.widgetLead ? (
+                  <div data-reveal>
+                    <p style={{ margin: 0 }}>{t.widgetLead}</p>
+                  </div>
+                ) : null}
+              </div>
+              <ExternalEmbed kind="winlocal" widgetKey={t.widgetKey} />
+            </div>
+          </section>
+        ) : null}
       </main>
     </>
   );

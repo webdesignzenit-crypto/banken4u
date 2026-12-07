@@ -2224,6 +2224,19 @@ collections:
       - label: Einleitung
         name: lead
         widget: text
+      - label: 'Artikel-Widget: Überschrift'
+        name: widgetTitle
+        widget: string
+        required: false
+      - label: 'Artikel-Widget: Text darunter'
+        name: widgetLead
+        widget: text
+        required: false
+      - label: 'Artikel-Widget: Widget-Key von WinLocal'
+        name: widgetKey
+        widget: string
+        required: false
+        hint: Die Zahl aus data-widget-key im Code von WinLocal. Leer lassen = Abschnitt wird ausgeblendet.
       - label: 'Google: Seitentitel'
         name: metaTitle
         widget: string

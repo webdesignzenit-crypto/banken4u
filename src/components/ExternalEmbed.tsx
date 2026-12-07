@@ -8,13 +8,14 @@ import { useEffect, useRef, useState } from "react";
  * Vorher geht keine Verbindung zum Anbieter raus. Die Zustimmung gilt für alle drei
  * Inhalte und wird im Browser gemerkt (siehe Datenschutzerklärung).
  */
-type Kind = "zinscharts" | "kennstdueinen" | "immoscout" | "europace";
+type Kind = "zinscharts" | "kennstdueinen" | "immoscout" | "europace" | "winlocal";
 
 const INFO: Record<Kind, { title: string; provider: string }> = {
   zinscharts: { title: "Aktuelle Zinscharts", provider: "der Starpool Finanz GmbH" },
   kennstdueinen: { title: "Bewertungen bei KennstDuEinen", provider: "KennstDuEinen.de (inklusive Schriften von Google Fonts)" },
   immoscout: { title: "Bewertungen bei ImmobilienScout24", provider: "der Immobilien Scout GmbH" },
   europace: { title: "Finanzierungsangebot online anfordern", provider: "der Europace AG" },
+  winlocal: { title: "Artikel-Übersicht", provider: "der WinLocal GmbH (KennstDuEinen)" },
 };
 
 const KEY = "b4u-externe-inhalte";
@@ -58,6 +59,18 @@ export default function ExternalEmbed({ kind, widgetKey }: { kind: Kind; widgetK
         s.dataset.b4u = "europace";
         document.body.appendChild(s);
       }
+    } else if (kind === "winlocal") {
+      // Artikel-Widget von WinLocal: Container einsetzen, danach das Skript (es sucht den Container beim Laden)
+      const d = document.createElement("div");
+      d.className = "content-widget-v2";
+      d.dataset.widgetKey = widgetKey || "";
+      d.dataset.widgetLimit = "12";
+      d.setAttribute("style", "--wl-link:#355f91; --wl-border:#355f91; --wl-bg:#ffffff; --wl-text:#141d2b; --wl-divider:#d3d3d3; --wl-muted:#55606e;");
+      el.appendChild(d);
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://content.winlocal.de/widgetv2.js";
+      el.appendChild(s);
     } else {
       const s = document.createElement("script");
       s.id = "is24BaufinanzierungWidget";
